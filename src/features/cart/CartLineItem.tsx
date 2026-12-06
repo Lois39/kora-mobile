@@ -3,7 +3,8 @@ import { Link } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { QuantityStepper, Text } from '@/components/ui';
-import { formatNaira } from '@/lib/money';
+import { imageSource } from '@/data/images';
+import { formatPrice } from '@/lib/money';
 import { colors, radius, spacing } from '@/theme';
 
 import { MAX_QTY_PER_LINE, type CartLine } from './cart';
@@ -23,7 +24,7 @@ export function CartLineItem({ line, onChangeQty, onRemove }: CartLineItemProps)
     <View style={styles.row}>
       <Link href={{ pathname: '/product/[id]', params: { id: line.productId } }} asChild>
         <Pressable accessibilityRole="link" accessibilityLabel={`View ${line.name}`}>
-          <Image source={line.image} style={styles.image} contentFit="cover" accessibilityIgnoresInvertColors />
+          <Image source={imageSource(line.image)} style={styles.image} contentFit="cover" accessibilityIgnoresInvertColors />
         </Pressable>
       </Link>
       <View style={styles.body}>
@@ -59,7 +60,7 @@ export function CartLineItem({ line, onChangeQty, onRemove }: CartLineItemProps)
           ) : (
             <View />
           )}
-          <Text variant="bodyMedium">{formatNaira(line.unitPriceKobo * line.qty)}</Text>
+          <Text variant="bodyMedium">{formatPrice(line.unitPriceCents * line.qty)}</Text>
         </View>
       </View>
     </View>

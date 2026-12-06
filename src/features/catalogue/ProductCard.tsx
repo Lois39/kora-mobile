@@ -3,6 +3,7 @@ import { Link } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Price, Skeleton, Text } from '@/components/ui';
+import { imageSource } from '@/data/images';
 import { isSoldOut } from '@/data/query';
 import type { Product } from '@/data/types';
 import { WishlistButton } from '@/features/wishlist/WishlistButton';
@@ -15,8 +16,8 @@ interface ProductCardProps {
 
 function badgeFor(product: Product): string | undefined {
   if (isSoldOut(product)) return 'Sold out';
-  if (product.compareAtKobo) return 'Sale';
-  if (product.collections.includes('harmattan')) return 'Harmattan';
+  if (product.compareAtCents) return 'Sale';
+  if (product.collections.includes('neo-2099')) return '2099';
   return undefined;
 }
 
@@ -31,7 +32,7 @@ export function ProductCard({ product, width }: ProductCardProps) {
           style={({ pressed }) => ({ opacity: pressed ? 0.85 : 1 })}
         >
           <Image
-            source={product.images[0]}
+            source={imageSource(product.images[0])}
             style={[styles.image, { width, height: width * 1.25 }]}
             contentFit="cover"
             transition={200}
@@ -42,13 +43,13 @@ export function ProductCard({ product, width }: ProductCardProps) {
             <Text variant="smallMedium" numberOfLines={1}>
               {product.name}
             </Text>
-            <Price kobo={product.priceKobo} compareAtKobo={product.compareAtKobo} variant="small" />
+            <Price cents={product.priceCents} compareAtCents={product.compareAtCents} variant="small" />
           </View>
         </Pressable>
       </Link>
       {badge && (
         <View style={[styles.badge, badge === 'Sold out' && styles.badgeMuted]} pointerEvents="none">
-          <Text variant="caption" color={badge === 'Sold out' ? 'textMuted' : 'text'} style={styles.badgeText}>
+          <Text variant="caption" color={badge === 'Sold out' ? 'textMuted' : 'onAccent'} style={styles.badgeText}>
             {badge}
           </Text>
         </View>
@@ -81,8 +82,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     paddingVertical: 3,
     borderRadius: radius.sm,
-    backgroundColor: 'rgba(247,243,238,0.94)',
+    backgroundColor: colors.accent,
   },
-  badgeMuted: { backgroundColor: 'rgba(239,232,223,0.94)' },
+  badgeMuted: { backgroundColor: 'rgba(7,8,11,0.8)' },
   badgeText: { fontSize: 9, letterSpacing: 1 },
 });

@@ -46,5 +46,5 @@ app-example
 coverage/
 
 # local env files
-.env
 .env*.local
+config.bat

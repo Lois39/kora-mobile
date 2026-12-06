@@ -51,7 +51,7 @@ export function WishlistButton({ productId, productName, size = 'sm' }: Wishlist
 const styles = StyleSheet.create({
   button: {
     borderRadius: radius.pill,
-    backgroundColor: 'rgba(255,255,255,0.92)',
+    backgroundColor: 'rgba(7,8,11,0.7)',
     alignItems: 'center',
     justifyContent: 'center',
   },

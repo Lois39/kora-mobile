@@ -3,23 +3,28 @@
  * app comes from here, so the visual language can be changed in one place.
  */
 export const colors = {
-  background: '#F7F3EE', // warm off-white, like unbleached cotton
-  surface: '#FFFFFF',
-  surfaceMuted: '#EFE8DF',
-  border: '#E2D8CC',
-  text: '#1B1916',
-  textMuted: '#6B635A',
-  textSubtle: '#9A9087',
-  accent: '#B5532F', // terracotta
-  accentPressed: '#97431F',
-  accentSoft: '#F3E1D7',
-  success: '#4F6B3A', // deep olive
-  successSoft: '#E5EBDC',
-  danger: '#B3261E',
-  dangerSoft: '#F7E0DE',
-  overlay: 'rgba(27, 25, 22, 0.45)',
-  onAccent: '#FFFFFF',
-  onDark: '#F7F3EE',
+  background: '#07080B', // near-black, like a powered-down screen
+  surface: '#111318',
+  surfaceMuted: '#1A1D24',
+  border: '#272B34',
+  text: '#EEF0F4',
+  textMuted: '#9BA1AD',
+  textSubtle: '#646A77',
+  accent: '#C6FF3D', // acid lime
+  accentPressed: '#A9E01F',
+  accentSoft: '#1B2410',
+  success: '#5EE6A8',
+  successSoft: '#0E2A1F',
+  danger: '#FF5C6C',
+  dangerSoft: '#2E1318',
+  overlay: 'rgba(0, 0, 0, 0.6)',
+  onAccent: '#07080B',
+  /** Text on an inverted surface (`colors.text` used as a background). */
+  onInverse: '#07080B',
+  /** Text laid over photography, always on a dark scrim. */
+  onImage: '#FFFFFF',
+  /** Dark scrim behind text on photos. */
+  scrim: 'rgba(7, 8, 11, 0.55)',
 } as const;
 
 export const spacing = {
@@ -42,24 +47,26 @@ export const radius = {
 } as const;
 
 export const fonts = {
-  display: 'Fraunces_600SemiBold',
-  displayItalic: 'Fraunces_400Regular_Italic',
-  body: 'Inter_400Regular',
-  bodyMedium: 'Inter_500Medium',
-  bodySemiBold: 'Inter_600SemiBold',
+  display: 'Syne_700Bold',
+  displayHeavy: 'Syne_800ExtraBold',
+  body: 'SpaceGrotesk_400Regular',
+  bodyLight: 'SpaceGrotesk_300Light',
+  bodyMedium: 'SpaceGrotesk_500Medium',
+  bodySemiBold: 'SpaceGrotesk_600SemiBold',
 } as const;
 
 export const typography = {
-  display: { fontFamily: fonts.display, fontSize: 34, lineHeight: 40, letterSpacing: -0.5 },
-  title: { fontFamily: fonts.display, fontSize: 26, lineHeight: 32, letterSpacing: -0.3 },
+  display: { fontFamily: fonts.displayHeavy, fontSize: 32, lineHeight: 36, letterSpacing: -0.5 },
+  title: { fontFamily: fonts.displayHeavy, fontSize: 26, lineHeight: 30, letterSpacing: -0.3 },
   heading: { fontFamily: fonts.display, fontSize: 20, lineHeight: 26 },
   subheading: { fontFamily: fonts.bodySemiBold, fontSize: 16, lineHeight: 22 },
   body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22 },
   bodyMedium: { fontFamily: fonts.bodyMedium, fontSize: 15, lineHeight: 22 },
   small: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
   smallMedium: { fontFamily: fonts.bodyMedium, fontSize: 13, lineHeight: 18 },
-  caption: { fontFamily: fonts.bodyMedium, fontSize: 11, lineHeight: 14, letterSpacing: 1.2, textTransform: 'uppercase' },
-  italic: { fontFamily: fonts.displayItalic, fontSize: 17, lineHeight: 24 },
+  caption: { fontFamily: fonts.bodyMedium, fontSize: 11, lineHeight: 14, letterSpacing: 1.6, textTransform: 'uppercase' },
+  /** Pull quotes and editorial asides. */
+  italic: { fontFamily: fonts.bodyLight, fontSize: 18, lineHeight: 26 },
 } as const;
 
 export type TypographyVariant = keyof typeof typography;

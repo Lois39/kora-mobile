@@ -9,7 +9,7 @@ import { OrderSummary } from '@/features/cart/OrderSummary';
 import { CheckoutGuard } from '@/features/checkout/CheckoutGuard';
 import { OptionCard } from '@/features/checkout/OptionCard';
 import { StepIndicator } from '@/features/checkout/StepIndicator';
-import { formatNaira } from '@/lib/money';
+import { formatPrice } from '@/lib/money';
 import { useCartStore } from '@/stores/cart-store';
 import { useCheckoutStore } from '@/stores/checkout-store';
 import { colors, spacing } from '@/theme';
@@ -33,8 +33,8 @@ export default function DeliveryStep() {
 
         {deliveryMethods.map((method) => {
           const available = isMethodAvailable(method, address.state);
-          const fee = totals(lines, method.id).deliveryKobo;
-          const feeLabel = fee === 0 ? 'Free' : formatNaira(fee);
+          const fee = totals(lines, method.id).deliveryCents;
+          const feeLabel = fee === 0 ? 'Free' : formatPrice(fee);
           return (
             <OptionCard
               key={method.id}

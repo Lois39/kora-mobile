@@ -1,31 +1,31 @@
 import { StyleSheet, View } from 'react-native';
 
-import { formatNaira, type Kobo } from '@/lib/money';
+import { formatPrice, type Cents } from '@/lib/money';
 import type { TypographyVariant } from '@/theme';
 
 import { Text } from './Text';
 
 export interface PriceProps {
-  kobo: Kobo;
-  compareAtKobo?: Kobo;
+  cents: Cents;
+  compareAtCents?: Cents;
   variant?: TypographyVariant;
 }
 
 /** The only place product prices are turned into display strings. */
-export function Price({ kobo, compareAtKobo, variant = 'bodyMedium' }: PriceProps) {
-  const onSale = compareAtKobo !== undefined && compareAtKobo > kobo;
+export function Price({ cents, compareAtCents, variant = 'bodyMedium' }: PriceProps) {
+  const onSale = compareAtCents !== undefined && compareAtCents > cents;
   const label = onSale
-    ? `${formatNaira(kobo)}, reduced from ${formatNaira(compareAtKobo)}`
-    : formatNaira(kobo);
+    ? `${formatPrice(cents)}, reduced from ${formatPrice(compareAtCents)}`
+    : formatPrice(cents);
 
   return (
     <View style={styles.row} accessible accessibilityLabel={label}>
       <Text variant={variant} color={onSale ? 'accent' : 'text'}>
-        {formatNaira(kobo)}
+        {formatPrice(cents)}
       </Text>
       {onSale && (
         <Text variant="small" color="textSubtle" style={styles.strike}>
-          {formatNaira(compareAtKobo)}
+          {formatPrice(compareAtCents)}
         </Text>
       )}
     </View>

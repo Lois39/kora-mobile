@@ -2,8 +2,9 @@ import {
   formatCardNumber,
   formatExpiry,
   isExpiryValid,
-  isPayOnDeliveryAvailable,
-  isValidNigerianPhone,
+  isPayLaterAvailable,
+  isValidUSPhone,
+  isValidZip,
   passesLuhn,
   validateAddress,
   validateCard,
@@ -12,11 +13,12 @@ import {
 
 describe('address validation', () => {
   const valid = {
-    fullName: 'Adaeze Okafor',
-    phone: '0803 123 4567',
-    street: '12 Bourdillon Road',
-    city: 'Ikoyi',
-    state: 'Lagos',
+    fullName: 'Maya Chen',
+    phone: '(212) 555-0142',
+    street: '120 Mercer Street',
+    city: 'New York',
+    state: 'New York',
+    zip: '10012',
   };
 
   it('accepts a complete address', () => {
@@ -24,16 +26,20 @@ describe('address validation', () => {
   });
 
   it('flags every missing field', () => {
-    const errors = validateAddress({ fullName: 'Ada', phone: '123', street: '', city: '', state: '' });
-    expect(Object.keys(errors).sort()).toEqual(['city', 'fullName', 'phone', 'state', 'street']);
+    const errors = validateAddress({ fullName: 'Maya', phone: '123', street: '', city: '', state: 'Ontario', zip: '1001' });
+    expect(Object.keys(errors).sort()).toEqual(['city', 'fullName', 'phone', 'state', 'street', 'zip']);
   });
 
-  it.each(['08031234567', '+2348031234567', '234 703 123 4567', '0905-123-4567'])('accepts phone %s', (phone) => {
-    expect(isValidNigerianPhone(phone)).toBe(true);
+  it.each(['(212) 555-0142', '212-555-0142', '+1 212 555 0142', '2125550142'])('accepts phone %s', (phone) => {
+    expect(isValidUSPhone(phone)).toBe(true);
   });
 
-  it.each(['0603123456', '12345', '0803123456', '+44 7700 900123'])('rejects phone %s', (phone) => {
-    expect(isValidNigerianPhone(phone)).toBe(false);
+  it.each(['(012) 555-0142', '12345', '212 555 014', '+44 7700 900123'])('rejects phone %s', (phone) => {
+    expect(isValidUSPhone(phone)).toBe(false);
+  });
+
+  it.each([['10012', true], ['10012-3456', true], ['1001', false], ['ABCDE', false]])('ZIP %s is valid: %s', (zip, ok) => {
+    expect(isValidZip(zip as string)).toBe(ok);
   });
 });
 
@@ -57,10 +63,10 @@ describe('card validation', () => {
     expect(isExpiryValid('13/30', now)).toBe(false);
   });
 
-  it('detects common Nigerian card brands', () => {
+  it('detects common card brands', () => {
     expect(cardBrand('4242')).toBe('Visa');
     expect(cardBrand('5399')).toBe('Mastercard');
-    expect(cardBrand('5061')).toBe('Verve');
+    expect(cardBrand('3782')).toBe('Amex');
   });
 
   it('returns field errors for an invalid card', () => {
@@ -69,13 +75,13 @@ describe('card validation', () => {
   });
 
   it('accepts the demo test card', () => {
-    expect(validateCard({ name: 'Ada Obi', number: '4242 4242 4242 4242', expiry: '12/28', cvc: '123' }, now)).toEqual({});
+    expect(validateCard({ name: 'Maya Chen', number: '4242 4242 4242 4242', expiry: '12/28', cvc: '123' }, now)).toEqual({});
   });
 });
 
-describe('pay on delivery', () => {
-  it('is capped at ₦250,000', () => {
-    expect(isPayOnDeliveryAvailable(25_000_000)).toBe(true);
-    expect(isPayOnDeliveryAvailable(25_000_001)).toBe(false);
+describe('pay in 4', () => {
+  it('is capped at $2,500', () => {
+    expect(isPayLaterAvailable(250_000)).toBe(true);
+    expect(isPayLaterAvailable(250_001)).toBe(false);
   });
 });

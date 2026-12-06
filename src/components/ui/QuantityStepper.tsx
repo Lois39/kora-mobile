@@ -9,7 +9,7 @@ interface QuantityStepperProps {
   value: number;
   max: number;
   onChange: (next: number) => void;
-  /** Used in spoken labels, e.g. "Increase quantity of Yaba Runner". */
+  /** Used in spoken labels, e.g. "Increase quantity of Cage Runner". */
   itemName: string;
 }
 

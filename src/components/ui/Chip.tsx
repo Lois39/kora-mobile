@@ -33,7 +33,7 @@ export function Chip({ label, selected = false, disabled = false, onPress, acces
     >
       <Text
         variant="smallMedium"
-        color={selected ? 'onDark' : disabled ? 'textSubtle' : 'text'}
+        color={selected ? 'onInverse' : disabled ? 'textSubtle' : 'text'}
         style={disabled && styles.strike}
       >
         {label}

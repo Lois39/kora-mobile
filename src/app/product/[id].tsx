@@ -101,7 +101,7 @@ function ProductDetail({ product, backButton }: { product: Product; backButton: 
             <Text variant="title" accessibilityRole="header">
               {product.name}
             </Text>
-            <Price kobo={product.priceKobo} compareAtKobo={product.compareAtKobo} variant="subheading" />
+            <Price cents={product.priceCents} compareAtCents={product.compareAtCents} variant="subheading" />
             <Text variant="italic" color="textMuted">
               {product.origin}
             </Text>

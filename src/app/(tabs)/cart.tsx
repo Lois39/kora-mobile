@@ -60,7 +60,7 @@ export default function CartScreen() {
             ListHeaderComponent={
               <FreeDeliveryProgress
                 progress={cartTotals.freeDeliveryProgress}
-                remainingKobo={cartTotals.freeDeliveryRemainingKobo}
+                remainingCents={cartTotals.freeDeliveryRemainingCents}
               />
             }
             ListHeaderComponentStyle={styles.header}
@@ -75,7 +75,7 @@ export default function CartScreen() {
               <View style={styles.summary}>
                 <OrderSummary totals={cartTotals} deliveryLabel="Standard delivery" />
                 <Text variant="small" color="textSubtle">
-                  Express and studio pick-up are available at checkout for Lagos addresses.
+                  Express shipping and studio pick-up are available at checkout for New York addresses.
                 </Text>
               </View>
             }

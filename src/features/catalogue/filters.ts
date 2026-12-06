@@ -1,5 +1,5 @@
 import type { CategoryId, PriceRange, ProductQuery, SortOption } from '@/data/types';
-import { naira } from '@/lib/money';
+import { usd } from '@/lib/money';
 
 export interface PriceBand {
   id: string;
@@ -8,10 +8,10 @@ export interface PriceBand {
 }
 
 export const PRICE_BANDS: PriceBand[] = [
-  { id: 'under-30k', label: 'Under ₦30k', range: { maxKobo: naira(30000) } },
-  { id: '30-60k', label: '₦30k – ₦60k', range: { minKobo: naira(30000), maxKobo: naira(60000) } },
-  { id: '60-100k', label: '₦60k – ₦100k', range: { minKobo: naira(60000), maxKobo: naira(100000) } },
-  { id: 'over-100k', label: 'Over ₦100k', range: { minKobo: naira(100000) } },
+  { id: 'under-200', label: 'Under $200', range: { maxCents: usd(200) } },
+  { id: '200-400', label: '$200 – $400', range: { minCents: usd(200), maxCents: usd(400) } },
+  { id: '400-700', label: '$400 – $700', range: { minCents: usd(400), maxCents: usd(700) } },
+  { id: 'over-700', label: 'Over $700', range: { minCents: usd(700) } },
 ];
 
 export const SORT_OPTIONS: { id: SortOption; label: string }[] = [

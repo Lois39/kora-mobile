@@ -30,8 +30,8 @@ export function isSoldOut(product: Product): boolean {
 const sorters: Record<SortOption, (a: Product, b: Product) => number> = {
   featured: (a, b) => b.sold30d - a.sold30d,
   newest: (a, b) => b.addedAt.localeCompare(a.addedAt),
-  'price-asc': (a, b) => a.priceKobo - b.priceKobo,
-  'price-desc': (a, b) => b.priceKobo - a.priceKobo,
+  'price-asc': (a, b) => a.priceCents - b.priceCents,
+  'price-desc': (a, b) => b.priceCents - a.priceCents,
 };
 
 /**
@@ -44,8 +44,8 @@ export function applyQuery(products: readonly Product[], query: ProductQuery = {
   return products
     .filter((p) => !categoryIds?.length || categoryIds.includes(p.categoryId))
     .filter((p) => !collectionId || p.collections.includes(collectionId))
-    .filter((p) => price?.minKobo === undefined || p.priceKobo >= price.minKobo)
-    .filter((p) => price?.maxKobo === undefined || p.priceKobo <= price.maxKobo)
+    .filter((p) => price?.minCents === undefined || p.priceCents >= price.minCents)
+    .filter((p) => price?.maxCents === undefined || p.priceCents <= price.maxCents)
     .filter((p) => !sizes?.length || sizes.some((s) => hasSizeInStock(p, s)))
     .filter((p) => !search || matchesSearch(p, search))
     .sort(sorters[sort]);

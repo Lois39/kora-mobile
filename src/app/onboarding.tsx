@@ -6,21 +6,21 @@ import Animated, { FadeIn } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button, Text } from '@/components/ui';
-import { photo } from '@/data/catalogue';
+import { imageSource } from '@/data/images';
 import { useAppStore } from '@/stores/app-store';
 import { colors, radius, spacing } from '@/theme';
 
 const SLIDES = [
   {
-    image: photo('1619086303291-0ef7699e4b31'),
+    image: 'onboarding-1',
     kicker: 'Welcome to Kora',
-    title: 'Modern African style, made by hand.',
-    body: 'Ready-to-wear, accessories and homeware from independent makers in Lagos, Aba, Abeokuta and beyond.',
+    title: 'Fashion from the future, ready to wear now.',
+    body: 'Liquid metal, mirrored visors, holographic accessories and beauty that glows. Designed in our New York studio.',
   },
   {
-    image: photo('1589156280159-27698a70f29e'),
-    kicker: 'Delivered nationwide',
-    title: 'Free delivery on orders over ₦150,000.',
+    image: 'onboarding-2',
+    kicker: 'Shipped across the US',
+    title: 'Free shipping on orders over $500.',
     body: 'Save pieces to your wishlist, check out in three steps and follow every order to your door.',
   },
 ];
@@ -39,17 +39,17 @@ export default function OnboardingScreen() {
   return (
     <View style={styles.root}>
       <Animated.View key={slide.image} entering={FadeIn.duration(400)} style={StyleSheet.absoluteFill}>
-        <Image source={slide.image} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityIgnoresInvertColors />
+        <Image source={imageSource(slide.image)} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityIgnoresInvertColors />
         <View style={styles.scrim} />
       </Animated.View>
       <SafeAreaView style={styles.content}>
         <View style={styles.top}>
-          <Text variant="heading" color="onDark" style={styles.wordmark}>
+          <Text variant="heading" color="onImage" style={styles.wordmark}>
             KORA
           </Text>
           {!isLast && (
             <Pressable onPress={finish} accessibilityRole="button" accessibilityLabel="Skip introduction" hitSlop={12}>
-              <Text variant="smallMedium" color="onDark">
+              <Text variant="smallMedium" color="onImage">
                 Skip
               </Text>
             </Pressable>
@@ -82,14 +82,21 @@ export default function OnboardingScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.text },
-  scrim: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(27,25,22,0.25)' },
+  root: { flex: 1, backgroundColor: colors.background },
+  scrim: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(7,8,11,0.2)' },
   content: { flex: 1, justifyContent: 'space-between', padding: spacing.xl },
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  wordmark: { letterSpacing: 6 },
-  card: { backgroundColor: colors.background, borderRadius: radius.xl, padding: spacing.xl, gap: spacing.md },
+  wordmark: { letterSpacing: 8, color: colors.accent },
+  card: {
+    backgroundColor: 'rgba(7,8,11,0.86)',
+    borderRadius: radius.xl,
+    borderWidth: 1,
+    borderColor: colors.border,
+    padding: spacing.xl,
+    gap: spacing.md,
+  },
   footer: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: spacing.md },
   dots: { flexDirection: 'row', gap: 6 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.border },
-  dotActive: { width: 18, backgroundColor: colors.text },
+  dotActive: { width: 18, backgroundColor: colors.accent },
 });

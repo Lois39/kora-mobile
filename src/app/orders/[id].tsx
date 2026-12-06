@@ -12,7 +12,7 @@ import { useNow } from '@/hooks/use-now';
 import { useOrder } from '@/stores/orders-store';
 import { colors, radius, spacing } from '@/theme';
 
-const dateTimeFormat = new Intl.DateTimeFormat('en-NG', {
+const dateTimeFormat = new Intl.DateTimeFormat('en-US', {
   day: 'numeric',
   month: 'long',
   hour: 'numeric',
@@ -68,18 +68,17 @@ export default function OrderDetailScreen() {
           {address.fullName} · {address.phone}
         </Text>
         <Text variant="small" color="textMuted">
-          {address.street}, {address.city}, {address.state}
+          {address.street}
+          {address.apt ? `, ${address.apt}` : ''}
         </Text>
-        {address.landmark && (
-          <Text variant="small" color="textMuted">
-            Landmark: {address.landmark}
-          </Text>
-        )}
+        <Text variant="small" color="textMuted">
+          {address.city}, {address.state} {address.zip}
+        </Text>
       </Section>
 
       <Section title="Payment">
         <Text variant="small">
-          {payment.method === 'card' ? `${payment.brand} ending ${payment.last4}` : 'Pay on delivery'}
+          {payment.method === 'card' ? `${payment.brand} ending ${payment.last4}` : 'Pay in 4'}
         </Text>
         <View style={styles.summary}>
           <OrderSummary totals={order.totals} deliveryLabel={method.label} />

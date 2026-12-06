@@ -30,9 +30,10 @@ export default function AddressStep() {
     fullName: profileName,
     phone: '',
     street: '',
-    landmark: '',
+    apt: '',
     city: '',
     state: '',
+    zip: '',
   });
   const [errors, setErrors] = useState<FieldErrors<AddressInput>>({});
   const [submitted, setSubmitted] = useState(false);
@@ -52,7 +53,7 @@ export default function AddressStep() {
       setSubmitted(true);
       setErrors(validation);
       if (hasErrors(validation)) return;
-      address = { ...form, id: `addr-${Date.now()}`, landmark: form.landmark?.trim() || undefined };
+      address = { ...form, id: `addr-${Date.now()}`, apt: form.apt?.trim() || undefined, zip: form.zip.trim() };
       saveAddress(address);
       setSelectedId(address.id);
     } else {
@@ -81,11 +82,12 @@ export default function AddressStep() {
               key={a.id}
               selected={selectedId === a.id}
               onPress={() => setSelectedId(a.id)}
-              accessibilityLabel={`${a.fullName}, ${a.street}, ${a.city}, ${a.state}`}
+              accessibilityLabel={`${a.fullName}, ${a.street}, ${a.city}, ${a.state} ${a.zip}`}
             >
               <Text variant="bodyMedium">{a.fullName}</Text>
               <Text variant="small" color="textMuted">
-                {a.street}, {a.city}, {a.state}
+                {a.street}
+                {a.apt ? `, ${a.apt}` : ''}, {a.city}, {a.state} {a.zip}
               </Text>
               <Text variant="small" color="textMuted">
                 {a.phone}
@@ -120,7 +122,7 @@ export default function AddressStep() {
                 error={errors.phone}
                 keyboardType="phone-pad"
                 autoComplete="tel"
-                placeholder="0803 123 4567"
+                placeholder="(212) 555-0142"
               />
               <TextField
                 label="Street address"
@@ -128,23 +130,34 @@ export default function AddressStep() {
                 onChangeText={update('street')}
                 error={errors.street}
                 autoComplete="street-address"
-                placeholder="12 Bourdillon Road"
+                placeholder="120 Mercer Street"
               />
               <TextField
-                label="Nearest landmark (optional)"
-                value={form.landmark}
-                onChangeText={update('landmark')}
-                placeholder="Opposite the filling station"
-                hint="Helps our riders find you."
+                label="Apt, suite or unit (optional)"
+                value={form.apt}
+                onChangeText={update('apt')}
+                autoComplete="address-line2"
+                placeholder="Apt 4B"
               />
               <TextField
                 label="City or town"
                 value={form.city}
                 onChangeText={update('city')}
                 error={errors.city}
-                placeholder="Ikoyi"
+                placeholder="New York"
               />
               <StatePicker value={form.state} onChange={update('state')} error={errors.state} />
+              <TextField
+                label="ZIP code"
+                value={form.zip}
+                onChangeText={update('zip')}
+                error={errors.zip}
+                keyboardType="number-pad"
+                autoComplete="postal-code"
+                textContentType="postalCode"
+                placeholder="10012"
+                maxLength={10}
+              />
               <Text variant="small" color="textSubtle">
                 We’ll save this address to your profile for next time.
               </Text>

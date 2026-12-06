@@ -2,17 +2,23 @@
  * Form validation for checkout. Pure functions returning a map of field
  * errors, so the same rules can be unit-tested and reused by any form UI.
  */
-import { NIGERIAN_STATES } from '@/data/delivery';
+import { US_STATES } from '@/data/delivery';
 import type { Address } from '@/data/types';
 
 export type FieldErrors<T> = Partial<Record<keyof T, string>>;
 
 export type AddressInput = Omit<Address, 'id'>;
 
-/** Nigerian mobile numbers: 0803 123 4567 or +234 803 123 4567. */
-export function isValidNigerianPhone(raw: string): boolean {
-  const digits = raw.replace(/[\s-]/g, '');
-  return /^(?:\+?234|0)[789][01]\d{8}$/.test(digits);
+/** US phone numbers: (212) 555-0142, 212-555-0142 or +1 212 555 0142. */
+export function isValidUSPhone(raw: string): boolean {
+  const digits = raw.replace(/[\s().-]/g, '');
+  // Area codes and exchanges never start with 0 or 1.
+  return /^(?:\+?1)?[2-9]\d{2}[2-9]\d{6}$/.test(digits);
+}
+
+/** Five-digit ZIP or ZIP+4. */
+export function isValidZip(raw: string): boolean {
+  return /^\d{5}(?:-\d{4})?$/.test(raw.trim());
 }
 
 export function validateAddress(input: AddressInput): FieldErrors<AddressInput> {
@@ -20,12 +26,13 @@ export function validateAddress(input: AddressInput): FieldErrors<AddressInput> 
   if (input.fullName.trim().split(/\s+/).filter(Boolean).length < 2) {
     errors.fullName = 'Enter your first and last name.';
   }
-  if (!isValidNigerianPhone(input.phone)) {
-    errors.phone = 'Enter a Nigerian mobile number, e.g. 0803 123 4567.';
+  if (!isValidUSPhone(input.phone)) {
+    errors.phone = 'Enter a US phone number, e.g. (212) 555-0142.';
   }
   if (input.street.trim().length < 5) errors.street = 'Enter your street address.';
   if (input.city.trim().length < 2) errors.city = 'Enter your city or town.';
-  if (!(NIGERIAN_STATES as readonly string[]).includes(input.state)) errors.state = 'Choose a state.';
+  if (!(US_STATES as readonly string[]).includes(input.state)) errors.state = 'Choose a state.';
+  if (!isValidZip(input.zip)) errors.zip = 'Enter a 5-digit ZIP code.';
   return errors;
 }
 
@@ -60,7 +67,7 @@ export function cardBrand(cardNumber: string): string {
   const d = digitsOnly(cardNumber);
   if (/^4/.test(d)) return 'Visa';
   if (/^(5[1-5]|2[2-7])/.test(d)) return 'Mastercard';
-  if (/^(506(0|1)|507(8|9)|6500)/.test(d)) return 'Verve';
+  if (/^3[47]/.test(d)) return 'Amex';
   return 'Card';
 }
 
@@ -99,9 +106,9 @@ export function hasErrors<T>(errors: FieldErrors<T>): boolean {
   return Object.values(errors).some(Boolean);
 }
 
-/** Cash/transfer on delivery is capped to limit courier cash handling. */
-export const PAY_ON_DELIVERY_LIMIT_KOBO = 250_000 * 100;
+/** Interest-free instalments are offered on orders up to this amount. */
+export const PAY_LATER_LIMIT_CENTS = 2_500 * 100;
 
-export function isPayOnDeliveryAvailable(totalKobo: number): boolean {
-  return totalKobo <= PAY_ON_DELIVERY_LIMIT_KOBO;
+export function isPayLaterAvailable(totalCents: number): boolean {
+  return totalCents <= PAY_LATER_LIMIT_CENTS;
 }
