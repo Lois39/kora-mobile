@@ -20,7 +20,7 @@ export const useWishlistStore = create<WishlistState>()(
         })),
       remove: (productId) => set((s) => ({ ids: s.ids.filter((id) => id !== productId) })),
     }),
-    { name: 'kora.wishlist', storage: persistStorage, version: 1 },
+    { name: 'kora.wishlist.v2', storage: persistStorage, version: 1 },
   ),
 );
 

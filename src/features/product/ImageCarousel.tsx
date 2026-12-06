@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { FlatList, StyleSheet, useWindowDimensions, View, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 
+import { imageSource } from '@/data/images';
 import { colors, spacing } from '@/theme';
 
 interface ImageCarouselProps {
@@ -32,7 +33,7 @@ export function ImageCarousel({ images, productName }: ImageCarouselProps) {
         keyExtractor={(uri) => uri}
         renderItem={({ item, index: i }) => (
           <Image
-            source={item}
+            source={imageSource(item)}
             style={{ width, height, backgroundColor: colors.surfaceMuted }}
             contentFit="cover"
             transition={200}
@@ -60,6 +61,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 6,
   },
-  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.55)' },
-  dotActive: { width: 18, backgroundColor: colors.surface },
+  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.4)' },
+  dotActive: { width: 18, backgroundColor: colors.accent },
 });

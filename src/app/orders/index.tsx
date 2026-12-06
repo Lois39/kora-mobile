@@ -4,13 +4,14 @@ import { Link, router } from 'expo-router';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 
 import { EmptyState, Text } from '@/components/ui';
+import { imageSource } from '@/data/images';
 import { ORDER_STEPS, orderStatusAt, stepIndex } from '@/features/orders/status';
 import { useNow } from '@/hooks/use-now';
-import { formatNaira } from '@/lib/money';
+import { formatPrice } from '@/lib/money';
 import { useOrdersStore } from '@/stores/orders-store';
 import { colors, radius, spacing } from '@/theme';
 
-const dateFormat = new Intl.DateTimeFormat('en-NG', { day: 'numeric', month: 'short', year: 'numeric' });
+const dateFormat = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
 
 export default function OrdersScreen() {
   const orders = useOrdersStore((s) => s.orders);
@@ -40,19 +41,19 @@ export default function OrdersScreen() {
           <Link href={{ pathname: '/orders/[id]', params: { id: item.id } }} asChild>
             <Pressable
               accessibilityRole="link"
-              accessibilityLabel={`Order ${item.id}, ${status.label}, ${formatNaira(item.totals.totalKobo)}`}
+              accessibilityLabel={`Order ${item.id}, ${status.label}, ${formatPrice(item.totals.totalCents)}`}
               style={styles.card}
             >
               <View style={styles.thumbs}>
                 {item.lines.slice(0, 3).map((l) => (
-                  <Image key={l.key} source={l.image} style={styles.thumb} contentFit="cover" />
+                  <Image key={l.key} source={imageSource(l.image)} style={styles.thumb} contentFit="cover" />
                 ))}
               </View>
               <View style={styles.flex}>
                 <Text variant="bodyMedium">{item.id}</Text>
                 <Text variant="small" color="textMuted">
                   {dateFormat.format(new Date(item.placedAt))} · {count} {count === 1 ? 'item' : 'items'} ·{' '}
-                  {formatNaira(item.totals.totalKobo)}
+                  {formatPrice(item.totals.totalCents)}
                 </Text>
                 <Text variant="smallMedium" color={status.status === 'delivered' ? 'success' : 'accent'}>
                   {status.label}

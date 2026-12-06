@@ -20,13 +20,13 @@ import {
   formatCardNumber,
   formatExpiry,
   hasErrors,
-  isPayOnDeliveryAvailable,
-  PAY_ON_DELIVERY_LIMIT_KOBO,
+  isPayLaterAvailable,
+  PAY_LATER_LIMIT_CENTS,
   validateCard,
   type CardInput,
   type FieldErrors,
 } from '@/features/checkout/validation';
-import { formatNaira } from '@/lib/money';
+import { formatPrice } from '@/lib/money';
 import { useCartStore } from '@/stores/cart-store';
 import { useCheckoutStore } from '@/stores/checkout-store';
 import { useOrdersStore } from '@/stores/orders-store';
@@ -45,7 +45,7 @@ export default function PaymentStep() {
   const [errors, setErrors] = useState<FieldErrors<CardInput>>({});
 
   const orderTotals = totals(lines, deliveryMethodId);
-  const podAvailable = isPayOnDeliveryAvailable(orderTotals.totalKobo);
+  const payLaterAvailable = isPayLaterAvailable(orderTotals.totalCents);
 
   const placeOrder = useMutation({ mutationFn: api.placeOrder });
 
@@ -65,11 +65,11 @@ export default function PaymentStep() {
       // Only non-sensitive details are kept; the full number never leaves this screen.
       payment = { method: 'card', brand: cardBrand(card.number), last4: digitsOnly(card.number).slice(-4) };
     } else {
-      payment = { method: 'pay-on-delivery' };
+      payment = { method: 'pay-later' };
     }
 
     placeOrder.mutate(
-      { lineCount: lines.length, totalKobo: orderTotals.totalKobo, address, deliveryMethodId, payment },
+      { lineCount: lines.length, totalCents: orderTotals.totalCents, address, deliveryMethodId, payment },
       {
         onSuccess: ({ orderId, placedAt }) => {
           addOrder({ id: orderId, placedAt, lines, totals: orderTotals, address, deliveryMethodId, payment });
@@ -102,7 +102,7 @@ export default function PaymentStep() {
           <OptionCard selected={method === 'card'} onPress={() => setMethod('card')} accessibilityLabel="Pay by card">
             <Text variant="bodyMedium">Debit or credit card</Text>
             <Text variant="small" color="textMuted">
-              Visa, Mastercard and Verve
+              Visa, Mastercard and American Express
             </Text>
           </OptionCard>
 
@@ -157,16 +157,16 @@ export default function PaymentStep() {
           )}
 
           <OptionCard
-            selected={method === 'pay-on-delivery'}
-            disabled={!podAvailable}
-            onPress={() => setMethod('pay-on-delivery')}
-            accessibilityLabel="Pay on delivery"
+            selected={method === 'pay-later'}
+            disabled={!payLaterAvailable}
+            onPress={() => setMethod('pay-later')}
+            accessibilityLabel="Pay in 4, interest-free"
           >
-            <Text variant="bodyMedium">Pay on delivery</Text>
+            <Text variant="bodyMedium">Pay in 4, interest-free</Text>
             <Text variant="small" color="textMuted">
-              {podAvailable
-                ? 'Pay by transfer or POS when your order arrives'
-                : `Available on orders up to ${formatNaira(PAY_ON_DELIVERY_LIMIT_KOBO)}`}
+              {payLaterAvailable
+                ? `4 payments of ${formatPrice(Math.ceil(orderTotals.totalCents / 4))}, the first one today`
+                : `Available on orders up to ${formatPrice(PAY_LATER_LIMIT_CENTS)}`}
             </Text>
           </OptionCard>
 
@@ -185,7 +185,7 @@ export default function PaymentStep() {
         </ScrollView>
         <SafeAreaView edges={['bottom']} style={styles.footer}>
           <Button
-            label={method === 'card' ? `Pay ${formatNaira(orderTotals.totalKobo)}` : 'Place order'}
+            label={method === 'card' ? `Pay ${formatPrice(orderTotals.totalCents)}` : 'Place order'}
             variant="accent"
             icon="lock-closed"
             loading={placeOrder.isPending}

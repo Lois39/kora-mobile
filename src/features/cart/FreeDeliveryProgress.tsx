@@ -3,15 +3,15 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { Text } from '@/components/ui';
-import { formatNaira, type Kobo } from '@/lib/money';
+import { formatPrice, type Cents } from '@/lib/money';
 import { colors, radius, spacing } from '@/theme';
 
 interface FreeDeliveryProgressProps {
   progress: number;
-  remainingKobo: Kobo;
+  remainingCents: Cents;
 }
 
-export function FreeDeliveryProgress({ progress, remainingKobo }: FreeDeliveryProgressProps) {
+export function FreeDeliveryProgress({ progress, remainingCents }: FreeDeliveryProgressProps) {
   const width = useSharedValue(0);
 
   useEffect(() => {
@@ -19,7 +19,7 @@ export function FreeDeliveryProgress({ progress, remainingKobo }: FreeDeliveryPr
   }, [progress, width]);
 
   const barStyle = useAnimatedStyle(() => ({ width: `${width.get() * 100}%` }));
-  const reached = remainingKobo === 0;
+  const reached = remainingCents === 0;
 
   return (
     <View
@@ -33,7 +33,7 @@ export function FreeDeliveryProgress({ progress, remainingKobo }: FreeDeliveryPr
           'You’ve unlocked free standard delivery.'
         ) : (
           <>
-            Add <Text variant="smallMedium">{formatNaira(remainingKobo)}</Text> more for free delivery
+            Add <Text variant="smallMedium">{formatPrice(remainingCents)}</Text> more for free delivery
           </>
         )}
       </Text>

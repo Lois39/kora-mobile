@@ -27,6 +27,6 @@ export const useProfileStore = create<ProfileState>()(
         })),
       removeAddress: (id) => set((s) => ({ addresses: s.addresses.filter((a) => a.id !== id) })),
     }),
-    { name: 'kora.profile', storage: persistStorage, version: 1 },
+    { name: 'kora.profile.v2', storage: persistStorage, version: 1 },
   ),
 );

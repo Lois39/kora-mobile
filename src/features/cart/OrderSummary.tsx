@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/ui';
-import { formatNaira } from '@/lib/money';
+import { formatPrice } from '@/lib/money';
 import { colors, spacing } from '@/theme';
 
 import type { CartTotals } from './cart';
@@ -14,10 +14,10 @@ interface OrderSummaryProps {
 export function OrderSummary({ totals, deliveryLabel = 'Delivery' }: OrderSummaryProps) {
   return (
     <View style={styles.container}>
-      <Row label={`Subtotal (${totals.itemCount} ${totals.itemCount === 1 ? 'item' : 'items'})`} value={formatNaira(totals.subtotalKobo)} />
-      <Row label={deliveryLabel} value={totals.deliveryKobo === 0 ? 'Free' : formatNaira(totals.deliveryKobo)} />
+      <Row label={`Subtotal (${totals.itemCount} ${totals.itemCount === 1 ? 'item' : 'items'})`} value={formatPrice(totals.subtotalCents)} />
+      <Row label={deliveryLabel} value={totals.deliveryCents === 0 ? 'Free' : formatPrice(totals.deliveryCents)} />
       <View style={styles.divider} />
-      <Row label="Total" value={formatNaira(totals.totalKobo)} strong />
+      <Row label="Total" value={formatPrice(totals.totalCents)} strong />
     </View>
   );
 }

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated';
 
-import { colors, radius, spacing } from '@/theme';
+import { colors, fonts, radius, spacing } from '@/theme';
 
 import { Text } from './Text';
 
@@ -34,7 +34,7 @@ export function Snackbar({ message, actionLabel, onAction, onDismiss, durationMs
       pointerEvents="box-none"
     >
       <View style={styles.bar} accessibilityLiveRegion="polite" accessibilityRole="alert">
-        <Text variant="small" color="onDark" style={styles.message}>
+        <Text variant="small" color="onInverse" style={styles.message}>
           {message}
         </Text>
         {actionLabel && onAction && (
@@ -61,5 +61,5 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.md,
   },
   message: { flex: 1 },
-  action: { color: colors.accentSoft, textDecorationLine: 'underline' },
+  action: { color: colors.onInverse, fontFamily: fonts.bodySemiBold, textDecorationLine: 'underline' },
 });

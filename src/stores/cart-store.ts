@@ -39,7 +39,7 @@ export const useCartStore = create<CartState>()(
       restore: (line, index) => set((s) => ({ lines: restoreItem(s.lines, line, index) })),
       clear: () => set({ lines: [] }),
     }),
-    { name: 'kora.cart', storage: persistStorage, version: 1 },
+    { name: 'kora.cart.v2', storage: persistStorage, version: 1 },
   ),
 );
 

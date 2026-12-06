@@ -3,9 +3,9 @@
  * functions, which keeps the rules (merging, stock limits, delivery fees)
  * easy to unit-test without rendering anything.
  */
-import { FREE_DELIVERY_THRESHOLD_KOBO, getDeliveryMethod } from '@/data/delivery';
+import { FREE_DELIVERY_THRESHOLD_CENTS, getDeliveryMethod } from '@/data/delivery';
 import type { DeliveryMethodId, Product } from '@/data/types';
-import type { Kobo } from '@/lib/money';
+import type { Cents } from '@/lib/money';
 
 /** Hard cap per line, regardless of stock, to keep orders sensible. */
 export const MAX_QTY_PER_LINE = 10;
@@ -19,8 +19,8 @@ export interface CartLine {
   colourId: string;
   colourName: string;
   size: string;
-  /** Price captured when added, in kobo. */
-  unitPriceKobo: Kobo;
+  /** Price captured when added, in cents. */
+  unitPriceCents: Cents;
   qty: number;
   /** Stock available for this variant when it was added. */
   maxQty: number;
@@ -48,7 +48,7 @@ export function lineFromProduct(product: Product, colourId: string, size: string
     colourId,
     colourName: colour?.name ?? colourId,
     size,
-    unitPriceKobo: product.priceKobo,
+    unitPriceCents: product.priceCents,
     maxQty: variant.stock,
   };
 }
@@ -91,29 +91,29 @@ export function restoreItem(lines: readonly CartLine[], line: CartLine, index: n
 
 export interface CartTotals {
   itemCount: number;
-  subtotalKobo: Kobo;
-  deliveryKobo: Kobo;
-  totalKobo: Kobo;
+  subtotalCents: Cents;
+  deliveryCents: Cents;
+  totalCents: Cents;
   /** How much more to spend for free standard delivery (0 once reached). */
-  freeDeliveryRemainingKobo: Kobo;
+  freeDeliveryRemainingCents: Cents;
   /** 0–1 progress towards the free-delivery threshold. */
   freeDeliveryProgress: number;
 }
 
 export function totals(lines: readonly CartLine[], deliveryMethodId: DeliveryMethodId = 'standard'): CartTotals {
   const itemCount = lines.reduce((n, l) => n + l.qty, 0);
-  const subtotalKobo = lines.reduce((sum, l) => sum + l.unitPriceKobo * l.qty, 0);
+  const subtotalCents = lines.reduce((sum, l) => sum + l.unitPriceCents * l.qty, 0);
   const method = getDeliveryMethod(deliveryMethodId);
-  const qualifiesForFree = subtotalKobo >= FREE_DELIVERY_THRESHOLD_KOBO;
-  const deliveryKobo =
-    itemCount === 0 || (method.freeAboveThreshold && qualifiesForFree) ? 0 : method.feeKobo;
+  const qualifiesForFree = subtotalCents >= FREE_DELIVERY_THRESHOLD_CENTS;
+  const deliveryCents =
+    itemCount === 0 || (method.freeAboveThreshold && qualifiesForFree) ? 0 : method.feeCents;
 
   return {
     itemCount,
-    subtotalKobo,
-    deliveryKobo,
-    totalKobo: subtotalKobo + deliveryKobo,
-    freeDeliveryRemainingKobo: Math.max(0, FREE_DELIVERY_THRESHOLD_KOBO - subtotalKobo),
-    freeDeliveryProgress: Math.min(1, subtotalKobo / FREE_DELIVERY_THRESHOLD_KOBO),
+    subtotalCents,
+    deliveryCents,
+    totalCents: subtotalCents + deliveryCents,
+    freeDeliveryRemainingCents: Math.max(0, FREE_DELIVERY_THRESHOLD_CENTS - subtotalCents),
+    freeDeliveryProgress: Math.min(1, subtotalCents / FREE_DELIVERY_THRESHOLD_CENTS),
   };
 }

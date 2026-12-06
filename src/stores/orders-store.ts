@@ -27,7 +27,7 @@ export const useOrdersStore = create<OrdersState>()(
       orders: [],
       addOrder: (order) => set((s) => ({ orders: [order, ...s.orders] })),
     }),
-    { name: 'kora.orders', storage: persistStorage, version: 1 },
+    { name: 'kora.orders.v2', storage: persistStorage, version: 1 },
   ),
 );
 

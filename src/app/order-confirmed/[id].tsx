@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button, Text } from '@/components/ui';
 import { getDeliveryMethod } from '@/data/delivery';
-import { formatNaira } from '@/lib/money';
+import { formatPrice } from '@/lib/money';
 import { useCheckoutStore } from '@/stores/checkout-store';
 import { useOrder } from '@/stores/orders-store';
 import { colors, spacing } from '@/theme';
@@ -37,9 +37,9 @@ export default function OrderConfirmedScreen() {
         </Text>
         {order && (
           <Text color="textMuted" align="center">
-            We’ve received your order of {formatNaira(order.totals.totalKobo)}.{' '}
+            We’ve received your order of {formatPrice(order.totals.totalCents)}.{' '}
             {getDeliveryMethod(order.deliveryMethodId).eta.split(',')[0]}.
-            {order.payment.method === 'pay-on-delivery' ? ' Please have payment ready on arrival.' : ''}
+            {order.payment.method === 'pay-later' ? ' Your first of four payments has been taken.' : ''}
           </Text>
         )}
         <Text variant="small" color="textSubtle" align="center">

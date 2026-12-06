@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Redirect, Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 
+import { TRANSITION_MS, transitionEasing } from '@/components/navigation/ScreenTransition';
 import { useAppStore } from '@/stores/app-store';
 import { useCartCount } from '@/stores/cart-store';
 import { colors, fonts } from '@/theme';
@@ -25,11 +26,14 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.text,
+        // Tabs glide sideways in the direction of travel instead of cutting.
+        animation: 'shift',
+        transitionSpec: { animation: 'timing', config: { duration: TRANSITION_MS - 60, easing: transitionEasing } },
+        tabBarActiveTintColor: colors.accent,
         tabBarInactiveTintColor: colors.textSubtle,
         tabBarLabelStyle: { fontFamily: fonts.bodyMedium, fontSize: 11 },
         tabBarStyle: { backgroundColor: colors.background, borderTopColor: colors.border },
-        tabBarBadgeStyle: { backgroundColor: colors.accent, fontFamily: fonts.bodySemiBold, fontSize: 10 },
+        tabBarBadgeStyle: { backgroundColor: colors.accent, color: colors.onAccent, fontFamily: fonts.bodySemiBold, fontSize: 10 },
       }}
     >
       <Tabs.Screen name="index" options={{ title: 'Home', tabBarIcon: tabIcon('home-outline', 'home') }} />

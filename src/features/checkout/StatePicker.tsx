@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Sheet, Text } from '@/components/ui';
-import { NIGERIAN_STATES } from '@/data/delivery';
+import { US_STATES } from '@/data/delivery';
 import { colors, MIN_TOUCH, radius, spacing } from '@/theme';
 
 interface StatePickerProps {
@@ -35,7 +35,7 @@ export function StatePicker({ value, onChange, error }: StatePickerProps) {
       )}
       <Sheet visible={open} title="Choose a state" onClose={() => setOpen(false)}>
         <View>
-          {NIGERIAN_STATES.map((state) => (
+          {US_STATES.map((state) => (
             <Pressable
               key={state}
               accessibilityRole="radio"

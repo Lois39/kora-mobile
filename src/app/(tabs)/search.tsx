@@ -10,7 +10,7 @@ import { useDebouncedValue } from '@/hooks/use-debounced-value';
 import { useAppStore } from '@/stores/app-store';
 import { colors, fonts, MAX_FONT_SCALE, MIN_TOUCH, radius, spacing } from '@/theme';
 
-const SUGGESTIONS = ['Adire', 'Linen', 'Ankara', 'Aba leather', 'Brass', 'Ceramics'];
+const SUGGESTIONS = ['Chrome', 'Visor', 'Sequin', 'Glitter', 'Metallic', 'Sneakers'];
 const MIN_QUERY_LENGTH = 2;
 
 export default function SearchScreen() {
@@ -37,7 +37,7 @@ export default function SearchScreen() {
           value={input}
           onChangeText={setInput}
           onSubmitEditing={() => addRecent(input)}
-          placeholder="Search adire, linen, brass…"
+          placeholder="Search chrome, visor, glitter…"
           placeholderTextColor={colors.textSubtle}
           returnKeyType="search"
           autoCorrect={false}

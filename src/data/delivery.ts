@@ -1,33 +1,33 @@
-import { naira } from '@/lib/money';
+import { usd } from '@/lib/money';
 
 import type { DeliveryMethod, DeliveryMethodId } from './types';
 
 /** Standard delivery is free once the bag subtotal reaches this amount. */
-export const FREE_DELIVERY_THRESHOLD_KOBO = naira(150000);
+export const FREE_DELIVERY_THRESHOLD_CENTS = usd(500);
 
 export const deliveryMethods: DeliveryMethod[] = [
   {
     id: 'standard',
-    label: 'Standard delivery',
-    eta: '3–5 working days, nationwide',
-    feeKobo: naira(3500),
+    label: 'Standard shipping',
+    eta: '3–5 business days, anywhere in the US',
+    feeCents: usd(8),
     freeAboveThreshold: true,
   },
   {
     id: 'express',
-    label: 'Express delivery',
-    eta: 'Next working day, Lagos only',
-    feeKobo: naira(7500),
+    label: 'Express shipping',
+    eta: 'Next business day, New York only',
+    feeCents: usd(25),
     freeAboveThreshold: false,
-    states: ['Lagos'],
+    states: ['New York'],
   },
   {
     id: 'pickup',
     label: 'Pick up at Kora Studio',
-    eta: 'Ready in 24 hours · 14 Admiralty Way, Lekki',
-    feeKobo: 0,
+    eta: 'Ready in 24 hours · 120 Mercer Street, SoHo',
+    feeCents: 0,
     freeAboveThreshold: false,
-    states: ['Lagos'],
+    states: ['New York'],
   },
 ];
 
@@ -41,9 +41,13 @@ export function isMethodAvailable(method: DeliveryMethod, state: string | undefi
   return !method.states || (!!state && method.states.includes(state));
 }
 
-export const NIGERIAN_STATES = [
-  'Abia', 'Adamawa', 'Akwa Ibom', 'Anambra', 'Bauchi', 'Bayelsa', 'Benue', 'Borno', 'Cross River',
-  'Delta', 'Ebonyi', 'Edo', 'Ekiti', 'Enugu', 'FCT (Abuja)', 'Gombe', 'Imo', 'Jigawa', 'Kaduna', 'Kano',
-  'Katsina', 'Kebbi', 'Kogi', 'Kwara', 'Lagos', 'Nasarawa', 'Niger', 'Ogun', 'Ondo', 'Osun', 'Oyo',
-  'Plateau', 'Rivers', 'Sokoto', 'Taraba', 'Yobe', 'Zamfara',
+/** The 50 states plus Washington, D.C. */
+export const US_STATES = [
+  'Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware',
+  'District of Columbia', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas',
+  'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi',
+  'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York',
+  'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island',
+  'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia', 'Washington',
+  'West Virginia', 'Wisconsin', 'Wyoming',
 ] as const;

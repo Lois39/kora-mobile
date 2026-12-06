@@ -1,4 +1,4 @@
-import { naira } from '@/lib/money';
+import { usd } from '@/lib/money';
 
 import {
   addItem,
@@ -13,13 +13,13 @@ import {
 } from './cart';
 
 const item = (overrides: Partial<NewCartLine> = {}): NewCartLine => ({
-  productId: 'ife-wrap-dress',
-  name: 'Ìfẹ Wrap Dress',
+  productId: 'foil-wrap-dress',
+  name: 'Foil Wrap Dress',
   image: 'https://example.com/dress.jpg',
-  colourId: 'scarlet',
+  colourId: 'silver',
   colourName: 'Scarlet',
   size: 'M',
-  unitPriceKobo: naira(68500),
+  unitPriceCents: usd(685),
   maxQty: 8,
   ...overrides,
 });
@@ -28,7 +28,7 @@ describe('addItem', () => {
   it('adds a new line with a deterministic key', () => {
     const lines = addItem([], item());
     expect(lines).toHaveLength(1);
-    expect(lines[0]).toMatchObject({ key: 'ife-wrap-dress:scarlet:M', qty: 1 });
+    expect(lines[0]).toMatchObject({ key: 'foil-wrap-dress:silver:M', qty: 1 });
   });
 
   it('merges quantities for the same variant instead of duplicating', () => {
@@ -39,7 +39,7 @@ describe('addItem', () => {
 
   it('keeps different sizes of the same product as separate lines', () => {
     const lines = addItem(addItem([], item({ size: 'M' })), item({ size: 'L' }));
-    expect(lines.map((l) => l.key)).toEqual([lineKey('ife-wrap-dress', 'scarlet', 'M'), lineKey('ife-wrap-dress', 'scarlet', 'L')]);
+    expect(lines.map((l) => l.key)).toEqual([lineKey('foil-wrap-dress', 'silver', 'M'), lineKey('foil-wrap-dress', 'silver', 'L')]);
   });
 
   it('clamps to available stock', () => {
@@ -104,33 +104,33 @@ describe('removeItem / restoreItem', () => {
 
 describe('totals', () => {
   it('returns zeros for an empty bag, with no delivery charge', () => {
-    expect(totals([])).toMatchObject({ itemCount: 0, subtotalKobo: 0, deliveryKobo: 0, totalKobo: 0 });
+    expect(totals([])).toMatchObject({ itemCount: 0, subtotalCents: 0, deliveryCents: 0, totalCents: 0 });
   });
 
-  it('sums integer kobo exactly and adds standard delivery below the threshold', () => {
-    const lines = addItem([], item({ unitPriceKobo: naira(68500) }), 2);
+  it('sums integer cents exactly and adds standard delivery below the threshold', () => {
+    const lines = addItem([], item({ unitPriceCents: usd(185) }), 2);
     const t = totals(lines);
-    expect(t.subtotalKobo).toBe(13_700_000);
-    expect(t.deliveryKobo).toBe(naira(3500));
-    expect(t.totalKobo).toBe(13_700_000 + 350_000);
-    expect(t.freeDeliveryRemainingKobo).toBe(naira(150000) - naira(137000));
+    expect(t.subtotalCents).toBe(37_000);
+    expect(t.deliveryCents).toBe(usd(8));
+    expect(t.totalCents).toBe(37_000 + 800);
+    expect(t.freeDeliveryRemainingCents).toBe(usd(500) - usd(370));
   });
 
   it('makes standard delivery free at the threshold', () => {
-    const lines = addItem([], item({ unitPriceKobo: naira(75000) }), 2);
+    const lines = addItem([], item({ unitPriceCents: usd(250) }), 2);
     const t = totals(lines);
-    expect(t.deliveryKobo).toBe(0);
-    expect(t.freeDeliveryRemainingKobo).toBe(0);
+    expect(t.deliveryCents).toBe(0);
+    expect(t.freeDeliveryRemainingCents).toBe(0);
     expect(t.freeDeliveryProgress).toBe(1);
   });
 
   it('still charges express delivery above the threshold', () => {
-    const lines = addItem([], item({ unitPriceKobo: naira(200000) }));
-    expect(totals(lines, 'express').deliveryKobo).toBe(naira(7500));
+    const lines = addItem([], item({ unitPriceCents: usd(1000) }));
+    expect(totals(lines, 'express').deliveryCents).toBe(usd(25));
   });
 
   it('charges nothing for studio pick-up', () => {
     const lines = addItem([], item());
-    expect(totals(lines, 'pickup').deliveryKobo).toBe(0);
+    expect(totals(lines, 'pickup').deliveryCents).toBe(0);
   });
 });

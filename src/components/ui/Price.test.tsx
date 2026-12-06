@@ -3,14 +3,14 @@ import { render, screen } from '@testing-library/react-native';
 import { Price } from './Price';
 
 describe('Price', () => {
-  it('formats kobo as naira', () => {
-    render(<Price kobo={6_850_000} />);
-    expect(screen.getByText('₦68,500')).toBeOnTheScreen();
+  it('formats cents as dollars', () => {
+    render(<Price cents={68_500} />);
+    expect(screen.getByText('$685')).toBeOnTheScreen();
   });
 
   it('shows the original price and a spoken summary when reduced', () => {
-    render(<Price kobo={4_950_000} compareAtKobo={6_200_000} />);
-    expect(screen.getByText('₦62,000')).toBeOnTheScreen();
-    expect(screen.getByLabelText('₦49,500, reduced from ₦62,000')).toBeOnTheScreen();
+    render(<Price cents={49_500} compareAtCents={62_000} />);
+    expect(screen.getByText('$620')).toBeOnTheScreen();
+    expect(screen.getByLabelText('$495, reduced from $620')).toBeOnTheScreen();
   });
 });

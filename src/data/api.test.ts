@@ -11,10 +11,10 @@ describe('mock API', () => {
 
   it('returns copies so callers cannot mutate server data', async () => {
     const api = createMockApi({ ...fast, failureRate: 0 });
-    const first = await api.getProduct('yaba-runner');
+    const first = await api.getProduct('cage-runner');
     first.name = 'Changed';
-    const second = await api.getProduct('yaba-runner');
-    expect(second.name).toBe('Yaba Runner');
+    const second = await api.getProduct('cage-runner');
+    expect(second.name).toBe('Cage Runner');
   });
 
   it('throws a 404 ApiError for unknown products', async () => {
@@ -31,10 +31,10 @@ describe('mock API', () => {
     const api = createMockApi({ ...fast, failureRate: 1 });
     const result = await api.placeOrder({
       lineCount: 1,
-      totalKobo: 100,
-      address: { id: 'a', fullName: 'Ada Obi', phone: '08031234567', street: '1 Allen Avenue', city: 'Ikeja', state: 'Lagos' },
+      totalCents: 100,
+      address: { id: 'a', fullName: 'Maya Chen', phone: '(212) 555-0142', street: '120 Mercer Street', city: 'New York', state: 'New York', zip: '10012' },
       deliveryMethodId: 'standard',
-      payment: { method: 'pay-on-delivery' },
+      payment: { method: 'pay-later' },
     });
     expect(result.orderId).toMatch(/^KR-\d{6}$/);
   });

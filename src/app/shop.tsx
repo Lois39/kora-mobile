@@ -120,8 +120,8 @@ function ToolbarButton({ icon, label, a11y, active, onPress }: ToolbarButtonProp
       accessibilityLabel={a11y}
       style={[styles.toolbarButton, active && styles.toolbarButtonActive]}
     >
-      <Ionicons name={icon} size={16} color={active ? colors.onDark : colors.text} />
-      <Text variant="smallMedium" color={active ? 'onDark' : 'text'} numberOfLines={1}>
+      <Ionicons name={icon} size={16} color={active ? colors.onInverse : colors.text} />
+      <Text variant="smallMedium" color={active ? 'onInverse' : 'text'} numberOfLines={1}>
         {label}
       </Text>
     </Pressable>

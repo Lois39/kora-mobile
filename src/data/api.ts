@@ -30,7 +30,7 @@ export class ApiError extends Error {
 
 export interface PlaceOrderInput {
   lineCount: number;
-  totalKobo: number;
+  totalCents: number;
   address: Address;
   deliveryMethodId: DeliveryMethodId;
   payment: PaymentDetails;

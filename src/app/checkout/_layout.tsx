@@ -1,12 +1,16 @@
 import { router, Stack } from 'expo-router';
 
+import { stackScreenLayout, TRANSITION_MS } from '@/components/navigation/ScreenTransition';
 import { IconButton } from '@/components/ui';
 import { colors, fonts } from '@/theme';
 
 export default function CheckoutLayout() {
   return (
     <Stack
+      screenLayout={stackScreenLayout}
       screenOptions={{
+        animation: 'slide_from_right',
+        animationDuration: TRANSITION_MS,
         headerStyle: { backgroundColor: colors.background },
         headerShadowVisible: false,
         headerTintColor: colors.text,

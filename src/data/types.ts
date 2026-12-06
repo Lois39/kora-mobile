@@ -1,6 +1,6 @@
-import type { Kobo } from '@/lib/money';
+import type { Cents } from '@/lib/money';
 
-export type CategoryId = 'women' | 'men' | 'accessories' | 'footwear' | 'home';
+export type CategoryId = 'women' | 'men' | 'accessories' | 'footwear' | 'beauty';
 
 export interface Category {
   id: CategoryId;
@@ -25,9 +25,9 @@ export interface Product {
   id: string;
   name: string;
   categoryId: CategoryId;
-  priceKobo: Kobo;
+  priceCents: Cents;
   /** Original price when the item is marked down. */
-  compareAtKobo?: Kobo;
+  compareAtCents?: Cents;
   description: string;
   details: string[];
   /** Where and by whom it is made, shown on the product page. */
@@ -57,8 +57,8 @@ export interface Collection {
 export type SortOption = 'featured' | 'newest' | 'price-asc' | 'price-desc';
 
 export interface PriceRange {
-  minKobo?: Kobo;
-  maxKobo?: Kobo;
+  minCents?: Cents;
+  maxCents?: Cents;
 }
 
 export interface ProductQuery {
@@ -77,7 +77,9 @@ export interface Address {
   street: string;
   city: string;
   state: string;
-  landmark?: string;
+  zip: string;
+  /** Apartment, suite or unit. */
+  apt?: string;
 }
 
 export type DeliveryMethodId = 'standard' | 'express' | 'pickup';
@@ -86,7 +88,7 @@ export interface DeliveryMethod {
   id: DeliveryMethodId;
   label: string;
   eta: string;
-  feeKobo: Kobo;
+  feeCents: Cents;
   /** Standard delivery becomes free above the threshold. */
   freeAboveThreshold: boolean;
   /** States the method is offered in; undefined means nationwide. */
@@ -95,6 +97,6 @@ export interface DeliveryMethod {
 
 export type PaymentDetails =
   | { method: 'card'; brand: string; last4: string }
-  | { method: 'pay-on-delivery' };
+  | { method: 'pay-later' };
 
 export type OrderStatus = 'placed' | 'confirmed' | 'dispatched' | 'delivered';

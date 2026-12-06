@@ -21,8 +21,8 @@ export interface ButtonProps {
   testID?: string;
 }
 
-const palette: Record<Variant, { bg: string; fg: 'onDark' | 'onAccent' | 'text'; border?: string }> = {
-  primary: { bg: colors.text, fg: 'onDark' },
+const palette: Record<Variant, { bg: string; fg: 'onInverse' | 'onAccent' | 'text'; border?: string }> = {
+  primary: { bg: colors.text, fg: 'onInverse' },
   accent: { bg: colors.accent, fg: 'onAccent' },
   secondary: { bg: 'transparent', fg: 'text', border: colors.text },
   ghost: { bg: 'transparent', fg: 'text' },

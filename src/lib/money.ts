@@ -1,39 +1,39 @@
 /**
- * Money is stored everywhere as an integer number of kobo (1 NGN = 100 kobo).
+ * Money is stored everywhere as an integer number of cents (1 USD = 100 cents).
  * Integers avoid floating-point drift when summing cart lines; formatting
- * happens only at the UI edge via `formatNaira`.
+ * happens only at the UI edge via `formatPrice`.
  */
-export type Kobo = number;
+export type Cents = number;
 
-export const KOBO_PER_NAIRA = 100;
+export const CENTS_PER_DOLLAR = 100;
 
-/** Convert a whole-naira amount (as written in the catalogue) to kobo. */
-export function naira(amount: number): Kobo {
-  return Math.round(amount * KOBO_PER_NAIRA);
+/** Convert a dollar amount (as written in the catalogue) to cents. */
+export function usd(amount: number): Cents {
+  return Math.round(amount * CENTS_PER_DOLLAR);
 }
 
-const wholeNaira = new Intl.NumberFormat('en-NG', {
+const wholeDollars = new Intl.NumberFormat('en-US', {
   style: 'currency',
-  currency: 'NGN',
+  currency: 'USD',
   minimumFractionDigits: 0,
   maximumFractionDigits: 0,
 });
 
-const exactNaira = new Intl.NumberFormat('en-NG', {
+const exactDollars = new Intl.NumberFormat('en-US', {
   style: 'currency',
-  currency: 'NGN',
+  currency: 'USD',
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
 
 /**
- * Format kobo as naira. Whole-naira amounts drop the decimals (₦68,500);
- * anything with kobo shows them (₦1,234.50).
+ * Format cents as dollars. Whole-dollar amounts drop the decimals ($685);
+ * anything with cents shows them ($1,234.50).
  */
-export function formatNaira(kobo: Kobo): string {
-  if (!Number.isInteger(kobo)) {
-    throw new TypeError(`formatNaira expects integer kobo, received ${kobo}`);
+export function formatPrice(cents: Cents): string {
+  if (!Number.isInteger(cents)) {
+    throw new TypeError(`formatPrice expects integer cents, received ${cents}`);
   }
-  const value = kobo / KOBO_PER_NAIRA;
-  return kobo % KOBO_PER_NAIRA === 0 ? wholeNaira.format(value) : exactNaira.format(value);
+  const value = cents / CENTS_PER_DOLLAR;
+  return cents % CENTS_PER_DOLLAR === 0 ? wholeDollars.format(value) : exactDollars.format(value);
 }
